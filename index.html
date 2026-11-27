@@ -16,12 +16,13 @@
 -->
 <script>
 const PROPOSTA = {
-  numero: "015",
-  cliente: "evento exemplo",             // aparece grande na capa (cliente ou nome do evento)
-  aosCuidados: "nome do contato",
-  data: "2026-11-21",                    // data do orçamento, AAAA-MM-DD
-  validadeDias: 10,
-  resumo: "cobertura em foto e vídeo do evento, com aftermovie, reels e fotos tratadas.",
+  tipo: "cobertura de evento",           // aparece na etiqueta da capa
+  evento: "Choffer Inauguração",         // aparece grande na capa
+  cliente: "Maryana Chott",
+  dataEvento: "5 de dezembro",
+  data: "2026-11-28",                    // data do orçamento, AAAA-MM-DD
+  validadeDias: 5,
+  resumo: "cobertura em foto e vídeo da inauguração, com aftermovie, reels e todas as fotos tratadas.",
 
   // 01 · o projeto: frase curta (a última sai em marrom) + ficha
   contexto: [
@@ -30,42 +31,39 @@ const PROPOSTA = {
   ],
   ficha: [
     { rotulo: "tipo", valor: "cobertura de evento" },
-    { rotulo: "data", valor: "a definir" },
-    { rotulo: "local", valor: "presidente prudente, sp" },
-    { rotulo: "duração", valor: "2 diárias de até 8 horas" },
-    { rotulo: "equipe", valor: "2 cinegrafistas e 1 fotógrafo" }
+    { rotulo: "data", valor: "5 de dezembro" },
+    { rotulo: "local", valor: "Mariápolis, SP" },
+    { rotulo: "duração", valor: "até 3 horas de cobertura" },
+    { rotulo: "equipe", valor: "2 filmmakers e 1 fotógrafo" }
   ],
 
   // 02 · o que entregamos
   entregas: [
-    { titulo: "aftermovie", texto: "vídeo de 1 a 2 minutos, em versão horizontal e vertical." },
-    { titulo: "3 reels", texto: "cortes verticais com legenda, trilha e cor tratada." },
-    { titulo: "até 80 fotos tratadas", texto: "ambiente, pessoas, palco e detalhes." },
-    { titulo: "entrega por link", texto: "arquivos em alta, organizados para baixar e compartilhar." },
-    { titulo: "uma rodada de ajuste", texto: "nos vídeos, antes da versão final." }
+    { titulo: "aftermovie", texto: "o resumo da inauguração em vídeo, com trilha e cor tratada." },
+    { titulo: "reels", texto: "corte vertical com legenda, trilha e cor tratada." },
+    { titulo: "todas as fotos tratadas", texto: "ambiente, pessoas e detalhes do evento." },
+    { titulo: "entrega por link", texto: "arquivos em alta, prontos para baixar." },
+    { titulo: "até 3 rodadas de ajuste", texto: "nos vídeos, antes da versão final." }
   ],
 
   // 03 · como funciona
   etapas: [
     { kanji: "準備", titulo: "pré-produção", texto: "alinhamento, cronograma e momentos que não podem faltar." },
-    { kanji: "撮影", titulo: "captação", texto: "equipe no local durante as diárias contratadas." },
+    { kanji: "撮影", titulo: "captação", texto: "equipe no local durante as horas contratadas." },
     { kanji: "編集", titulo: "edição", texto: "montagem, cor, som e tratamento das fotos." },
-    { kanji: "確認", titulo: "entrega", texto: "prévia, ajuste e arquivos finais por link." }
+    { kanji: "確認", titulo: "entrega", texto: "prévia, ajustes e arquivos finais por link." }
   ],
 
-  // 04 · investimento (valores de EXEMPLO, troque pelos reais)
-  // qtd × valor entra no total. "opcionais" aparecem à parte e não somam.
+  // 04 · investimento
+  // qtd × valor entra no total. "opcionais" aparecem à parte e não somam (valor: null = sob consulta).
   investimento: {
     itens: [
-      { nome: "diária de captação", detalhe: "equipe de 3 pessoas, até 8 horas", qtd: 2, valor: 2400 },
-      { nome: "edição do aftermovie", detalhe: "horizontal e vertical", qtd: 1, valor: 1500 },
-      { nome: "reels", detalhe: "cortes verticais editados", qtd: 3, valor: 350 },
-      { nome: "tratamento de fotos", detalhe: "até 80 fotos", qtd: 1, valor: 900 }
+      { nome: "cobertura do evento", detalhe: "até 3 horas, 2 filmmakers e 1 fotógrafo, aftermovie, reels e fotos tratadas", qtd: 1, valor: 3350 }
     ],
     opcionais: [
-      { nome: "hora extra", detalhe: "por hora, por profissional", valor: 250 },
-      { nome: "imagens aéreas", detalhe: "drone, por diária", valor: 800 },
-      { nome: "entrega expressa", detalhe: "seleção de fotos em até 24 horas", valor: 600 }
+      { nome: "hora extra", detalhe: "por hora adicional de cobertura", valor: 200 },
+      { nome: "imagens aéreas", detalhe: "drone padrão ou drone fpv", valor: null },
+      { nome: "edição real time", detalhe: "edição em tempo real, durante o evento", valor: 1000 }
     ],
     desconto: 0,                          // em reais
     nota: "valor total do orçamento. opcionais somam só se forem escolhidos."
@@ -73,20 +71,20 @@ const PROPOSTA = {
 
   // 05 · condições
   condicoes: [
-    { titulo: "pagamento", texto: "50% para reservar a data e 50% na entrega. pix ou transferência." },
-    { titulo: "prazo", texto: "prévia do aftermovie em até 10 dias úteis após o evento." },
-    { titulo: "deslocamento", texto: "fora de presidente prudente, transporte, hospedagem e alimentação são cobrados à parte." },
+    { titulo: "pagamento", texto: "50% de sinal para reservar a data e 50% na entrega. pix ou transferência." },
+    { titulo: "prazo", texto: "aftermovie em até 7 dias úteis após o evento." },
+    { titulo: "deslocamento", texto: "fora de presidente prudente, transporte, hospedagem e alimentação podem ser cobrados à parte." },
     { titulo: "horas extras", texto: "o que passar das horas contratadas segue o valor de hora extra." }
   ],
 
   // 06 · próximos passos
   passos: [
-    "vocês aprovam o orçamento.",
-    "reservamos a data e alinhamos o cronograma.",
+    "vocês aprovam o orçamento e fazem o pagamento do sinal.",
+    "com o sinal, a data fica reservada e alinhamos o cronograma.",
     "a gente cuida do resto."
   ],
 
-  whatsapp: "5518999999999"               // só números, com DDI e DDD
+  whatsapp: "5518998168880"               // só números, com DDI e DDD
 };
 </script>
 
@@ -117,11 +115,11 @@ section{position:relative;min-height:100vh;min-height:100svh;padding:clamp(96px,
 .bg-branco{background:var(--branco)} .bg-off{background:var(--off)} .bg-creme{background:var(--creme)}
 .wrap{width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:120px 1fr;gap:0 48px}
 .lateral{display:flex;gap:28px;align-items:flex-start;padding-top:10px}
-.num{font-family:"BVP";font-weight:500;font-size:40px;line-height:1;color:var(--cafe);letter-spacing:-.02em}
+.num{font-family:"BVP";font-weight:500;font-size:32px;line-height:1;color:var(--cafe);letter-spacing:-.02em}
 .kanji{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;writing-mode:vertical-rl;font-size:26px;letter-spacing:.2em;color:var(--cafe)}
 .etiqueta{font-family:"BVP";font-weight:500;font-size:18px;letter-spacing:.02em;color:var(--cafe);margin-bottom:40px}
 h1,h2{font-family:"BVP";color:var(--grafite)}
-h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-height:.95;margin-bottom:clamp(48px,7vh,80px)}
+h2{font-weight:700;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.05em;line-height:.95;margin-bottom:clamp(48px,7vh,80px)}
 .corpo{font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.03em;max-width:760px}
 .marca{position:absolute;font-family:"BVP";font-weight:500;font-size:15px;letter-spacing:.02em;color:var(--cafe-claro)}
 .marca.tl{top:40px;left:var(--gutter)} .marca.tr{top:40px;right:var(--gutter)}
@@ -132,7 +130,7 @@ h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-h
 #capa .logo{position:absolute;top:44px;left:var(--gutter);width:34px;color:var(--grafite)}
 #capa .logo svg{width:100%;height:auto;display:block}
 #capa .kanji{position:absolute;top:44px;right:var(--gutter)}
-#capa h1{font-weight:800;font-size:clamp(64px,12.5vw,184px);letter-spacing:-.055em;line-height:.92;margin-bottom:48px}
+#capa h1{font-weight:800;font-size:clamp(50px,8.2vw,124px);letter-spacing:-.055em;line-height:.92;margin-bottom:48px}
 #capa .resumo{font-size:clamp(20px,2vw,28px);max-width:620px;letter-spacing:-.03em;line-height:1.2}
 #capa .meta{display:flex;flex-wrap:wrap;gap:12px 56px;margin-top:72px;font-size:16px;color:var(--suave)}
 #capa .meta b{display:block;font-family:"BVP";font-weight:500;font-size:14px;color:var(--cafe);margin-bottom:6px;letter-spacing:.02em}
@@ -141,7 +139,7 @@ h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-h
 @keyframes rolar{to{top:100%}}
 
 /* 01 frase */
-.frase p{font-size:clamp(24px,2.6vw,36px);line-height:1.2;letter-spacing:-.035em;max-width:640px}
+.frase p{font-size:clamp(22px,2.2vw,30px);line-height:1.2;letter-spacing:-.035em;max-width:640px}
 .frase p+p{margin-top:.15em}
 .frase p:last-child{color:var(--cafe);margin-top:1.2em}
 
@@ -153,14 +151,14 @@ h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-h
 .lista{list-style:none;display:grid;gap:clamp(32px,4.6vh,48px);max-width:860px}
 .lista li{display:grid;grid-template-columns:48px 1fr;align-items:baseline}
 .lista .n{font-family:"BVP";font-weight:500;font-size:16px;color:var(--cafe)}
-.lista strong{display:block;font-family:"BVP";font-weight:700;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.045em;line-height:1.05;margin-bottom:10px}
+.lista strong{display:block;font-family:"BVP";font-weight:700;font-size:clamp(21px,1.9vw,26px);letter-spacing:-.045em;line-height:1.05;margin-bottom:10px}
 .lista span.t{font-size:clamp(18px,1.6vw,22px);color:#4a4f54;line-height:1.3}
 
 /* 03 etapas */
 .etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 40px}
 .etapa .k{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:22px;letter-spacing:.2em;color:var(--cafe);margin-bottom:56px;display:block}
-.etapa .n{font-family:"BVP";font-weight:500;font-size:40px;color:var(--cafe);line-height:1;margin-bottom:20px;display:block}
-.etapa strong{display:block;font-family:"BVP";font-weight:700;font-size:28px;letter-spacing:-.045em;margin-bottom:10px}
+.etapa .n{font-family:"BVP";font-weight:500;font-size:32px;color:var(--cafe);line-height:1;margin-bottom:20px;display:block}
+.etapa strong{display:block;font-family:"BVP";font-weight:700;font-size:23px;letter-spacing:-.045em;margin-bottom:10px}
 .etapa p{font-size:19px;color:#4a4f54;line-height:1.3}
 .linha-tempo{grid-column:1/-1;height:1px;background:rgba(133,109,95,.22);position:relative;margin-bottom:8px}
 .linha-tempo i{position:absolute;inset:0;background:var(--cafe);transform-origin:0 50%;transform:scaleX(0);transition:transform 2.2s var(--ease) .3s}
@@ -169,18 +167,18 @@ h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-h
 /* 04 investimento */
 .itens{display:grid;gap:36px;max-width:900px}
 .item{display:grid;grid-template-columns:1fr auto;gap:8px 40px;align-items:baseline}
-.item strong{font-family:"BVP";font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.045em}
+.item strong{font-family:"BVP";font-weight:700;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.045em}
 .item .d{grid-column:1;font-size:18px;color:var(--suave)}
-.item .v{grid-row:1;grid-column:2;font-family:"BVP";font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:-.03em;white-space:nowrap}
+.item .v{grid-row:1;grid-column:2;font-family:"BVP";font-weight:500;font-size:clamp(18px,1.5vw,21px);letter-spacing:-.03em;white-space:nowrap}
 .item .q{font-family:"Galvji";font-weight:400;font-size:.7em;color:var(--suave);margin-right:.6em;letter-spacing:-.02em}
 .opcionais{margin-top:clamp(64px,9vh,96px);max-width:900px}
 .opcionais .rot{font-family:"BVP";font-weight:500;font-size:18px;color:var(--cafe);letter-spacing:.02em;margin-bottom:32px;display:block}
 .opcionais .itens{gap:28px}
-.opcionais .item strong{font-size:clamp(19px,1.8vw,24px)}
-.opcionais .item .v{font-size:clamp(17px,1.6vw,21px);color:var(--cafe)}
+.opcionais .item strong{font-size:clamp(17px,1.5vw,20px)}
+.opcionais .item .v{font-size:clamp(16px,1.4vw,19px);color:var(--cafe)}
 .total{margin-top:clamp(64px,9vh,104px);max-width:900px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
 .total .rot{font-family:"BVP";font-weight:500;font-size:18px;color:var(--cafe);letter-spacing:.02em}
-.total .valor{font-family:"BVP";font-weight:800;font-size:clamp(56px,9vw,128px);letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums}
+.total .valor{font-family:"BVP";font-weight:700;font-size:clamp(44px,5.4vw,78px);letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums}
 .total .valor small{font-size:.32em;font-weight:500;letter-spacing:-.02em;margin-right:.25em;vertical-align:.95em;color:var(--cafe)}
 .nota{margin-top:28px;font-size:17px;color:var(--suave)}
 
@@ -191,9 +189,9 @@ h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-h
 
 /* 06 próximos passos */
 .passos{list-style:none;display:grid;gap:22px;margin-bottom:clamp(64px,9vh,96px)}
-.passos li{font-size:clamp(22px,2.3vw,32px);letter-spacing:-.035em;line-height:1.2;display:grid;grid-template-columns:48px 1fr;align-items:baseline}
+.passos li{font-size:clamp(20px,1.9vw,26px);letter-spacing:-.035em;line-height:1.2;display:grid;grid-template-columns:48px 1fr;align-items:baseline}
 .passos .n{font-family:"BVP";font-weight:500;font-size:16px;color:var(--cafe)}
-.cta{display:inline-flex;align-items:center;gap:18px;font-family:"BVP";font-weight:700;font-size:clamp(20px,2vw,26px);letter-spacing:-.04em;color:var(--creme);background:var(--grafite);text-decoration:none;padding:22px 34px;border-radius:999px;transition:background .5s var(--ease),gap .5s var(--ease)}
+.cta{display:inline-flex;align-items:center;gap:18px;font-family:"BVP";font-weight:700;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.04em;color:var(--creme);background:var(--grafite);text-decoration:none;padding:22px 34px;border-radius:999px;transition:background .5s var(--ease),gap .5s var(--ease)}
 .cta:hover{background:var(--cafe);gap:28px}
 .cta svg{width:20px;height:20px}
 .cta-sec{display:block;margin-top:24px;font-size:16px;color:var(--suave)}
@@ -203,8 +201,9 @@ h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-h
 #fim .assinatura{width:min(232px,52vw);color:var(--cafe)}
 #fim .assinatura svg{width:100%;height:auto;display:block}
 #fim .lema{font-size:16px;color:var(--suave)}
-.pdf{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);background:none;border:0;font:inherit;font-size:14px;color:var(--cafe-claro);cursor:pointer;letter-spacing:-.01em;border-bottom:1px solid transparent;transition:color .4s,border-color .4s}
-.pdf:hover{color:var(--cafe);border-color:var(--cafe)}
+.pdf{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.55);border:1px solid rgba(133,109,95,.45);border-radius:999px;padding:9px 18px 9px 15px;font:inherit;font-size:14px;color:var(--cafe);cursor:pointer;letter-spacing:-.01em;transition:background .4s,color .4s,border-color .4s}
+.pdf svg{width:14px;height:14px}
+.pdf:hover{background:var(--cafe);color:var(--creme);border-color:var(--cafe)}
 
 /* ---------- animações de entrada e saída ---------- */
 .a{opacity:0;transform:translate3d(0,26px,0);filter:blur(6px);
@@ -219,8 +218,8 @@ h2{font-weight:700;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.05em;line-h
 .r .ch{display:inline-block;opacity:0;will-change:filter,opacity}
 
 /* assinatura: revelada da esquerda para a direita */
-.revela svg{clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ease-out)}
-.revela.in svg{clip-path:inset(0 0 0 0);transition:clip-path 2s var(--ease) .2s}
+.assinatura .tr{stroke-dasharray:1 1.02;stroke-dashoffset:1;transition:stroke-dashoffset .6s var(--ease-out)}
+.assinatura.in .tr{stroke-dashoffset:0;transition:stroke-dashoffset var(--dur,1s) cubic-bezier(.35,.08,.6,.95) var(--del,0s)}
 
 /* saída da página ao abrir o whatsapp */
 .veu{position:fixed;inset:0;background:var(--creme);z-index:20;opacity:0;pointer-events:none;transition:opacity .7s var(--ease)}
@@ -230,6 +229,7 @@ body.entrando .veu{opacity:1;transition:none}
 @media (prefers-reduced-motion:reduce){
   .a,.r .ch,.revela svg,.linha-tempo i{transition:none!important;opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
   .rolar::after{animation:none}
+  .assinatura .tr{stroke-dashoffset:0!important;transition:none!important}
 }
 
 /* celular */
@@ -256,6 +256,7 @@ body.entrando .veu{opacity:1;transition:none}
   @page{size:A4;margin:0}
   body{font-size:15px}
   .progresso,.veu,.pdf,.rolar,.cta-sec{display:none!important}
+  .assinatura .tr{stroke-dashoffset:0!important;transition:none!important}
   .a,.r .ch,.revela svg,.linha-tempo i{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
   section{min-height:100vh;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   :root{--gutter:56px}
@@ -265,7 +266,7 @@ body.entrando .veu{opacity:1;transition:none}
   .lateral{margin-bottom:28px}
   .itens{gap:22px}
   .total{margin-top:40px}
-  .total .valor{font-size:88px}
+  .total .valor{font-size:60px}
   .nota{margin-top:16px}
   .opcionais{margin-top:40px}
   .opcionais .rot{margin-bottom:18px}
@@ -290,12 +291,13 @@ body.entrando .veu{opacity:1;transition:none}
 </div>
   <span class="kanji a" style="--d:.5s">提案</span>
   <div style="width:100%;max-width:1180px;margin:0 auto">
-    <p class="etiqueta a" style="--d:.2s">orçamento sob medida · nº <span data-k="numero"></span></p>
+    <p class="etiqueta a" style="--d:.2s"><span data-k="tipo"></span> · orçamento</p>
     <h1 class="r" data-linhas="cliente"></h1>
     <p class="resumo a" style="--d:.7s" data-k="resumo"></p>
     <div class="meta a" style="--d:.9s">
-      <div><b>aos cuidados de</b><span data-k="aosCuidados"></span></div>
-      <div><b>data</b><span data-k="dataExtenso"></span></div>
+      <div><b>cliente</b><span data-k="cliente"></span></div>
+      <div><b>data do evento</b><span data-k="dataEvento"></span></div>
+      <div><b>orçamento</b><span data-k="dataExtenso"></span></div>
       <div><b>validade</b><span data-k="validade"></span></div>
     </div>
   </div>
@@ -376,21 +378,21 @@ body.entrando .veu{opacity:1;transition:none}
       <ol class="passos" id="passos"></ol>
       <a class="cta a" id="cta" href="#" target="_blank" rel="noopener">aprovar pelo whatsapp
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-      <span class="cta-sec a" style="--d:.15s">ou responda esta mensagem com suas dúvidas. a gente ajusta o que precisar.</span>
+      <span class="cta-sec a" style="--d:.15s">ou responda esta mensagem com suas dúvidas.</span>
     </div>
   </div>
 </section>
 
 <!-- fim -->
 <section id="fim" class="bg-creme">
-  <div class="assinatura revela"><svg aria-hidden="true" width="524" height="142" viewBox="0 0 524 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="assinatura revela"><svg aria-hidden="true" width="524" height="142" viewBox="0 0 524 142" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><mask id="escrita" maskUnits="userSpaceOnUse" x="-10" y="-10" width="544" height="162"><path class="tr" pathLength="1" d="M90,13 C85,8 60,7 40,10 C28,12 25,20 33,28 L50,43 L75,62 L97,80 C108,90 112,100 102,107 C85,116 50,121 18,124 L3,127 L20,120 L60,98 L95,79 L122,62 C130,55 134,45 137,34 C140,31 141,38 139,45 C135,58 136,69 152,71 C165,72 180,60 192,48 C196,38 199,40 197,48 C194,58 205,68 220,70 C227,70 229,62 227,56" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path class="tr" pathLength="1" d="M290,46 C292,40 288,32 278,28 C262,26 245,32 236,42 C228,52 232,64 245,69 C258,73 275,72 290,74 L300,80 C312,90 320,105 316,120 C312,133 298,138 285,136 C270,133 258,122 258,107 C258,95 268,86 282,79 L305,70 C320,65 335,62 350,63 C356,63 358,52 361,44 C364,33 375,27 389,27 C405,27 417,35 417,44 C417,53 405,60 389,61 C378,61 368,62 366,66 C372,69 390,68 405,67 C425,63 440,52 450,44 C455,39 457,36 460,35 C466,36 472,48 482,56 C492,63 505,68 515,65 C520,62 522,58 522,57" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path class="tr" pathLength="1" d="M506,5 L520,10" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g mask="url(#escrita)">
 <path fill-rule="evenodd" clip-rule="evenodd" d="M385.725 22.2081C405.229 19.8715 428.763 32.7579 420.331 55.2597C429.215 51.8206 436.407 48.2203 444.306 42.8181C445.476 42.016 447.343 40.2502 449.247 38.4494C451.823 36.0123 454.468 33.5113 455.545 33.2485C462.705 31.5052 467.586 37.4417 471.951 42.7498C473.54 44.6819 475.06 46.5306 476.597 47.8956C480.384 51.2575 484.467 53.7704 488.631 55.6488C501.975 61.6756 509.886 61.1896 523.016 56.3946C515.372 73.732 497.927 69.4839 484.072 63.1585C474.115 58.6111 466.5 51.1548 458.961 43.4126C456.542 45.4262 452.465 48.2267 449.74 49.8482C426.084 63.9194 396.582 76.1614 368.762 69.6684C361.518 72.8346 358.993 71.2341 355.48 69.0072C353.998 68.0677 352.339 67.0166 350.076 66.1649C338.574 61.839 313.106 71.5744 302.09 75.7852L301.767 75.9085C309.376 80.9245 318.081 87.914 321.572 96.493C329.755 116.578 316.039 131.857 298.392 139.009C276.429 147.359 251.271 128.591 255.145 104.632C257.019 93.0795 271.546 81.6552 281.347 75.7305C270.821 74.1414 262.563 74.4488 251.95 74.8658C246.139 75.0937 239.962 73.1741 235.511 69.3506C227.157 61.9064 227.783 49.4092 235.178 40.7239C245.733 28.3312 292.163 15.8027 294.437 41.1259C294.657 43.5674 294.205 48.352 290.505 48.2012C289.398 47.0228 288.905 45.0981 288.379 43.0477C287.551 39.8194 286.643 36.2793 283.139 34.8486C271.047 29.9144 233.933 42.8106 238.88 59.6562C239.87 63.0332 247.241 67.1479 251.538 66.6422C268.757 64.6136 276.313 64.4703 292.575 70.6154C307.671 64.7336 323.602 58.933 339.672 56.3761C346.887 55.2289 351.729 55.5491 357.807 59.6348C345.564 36.6568 365.619 24.9796 385.725 22.2081ZM391.919 59.4028C428.026 51.4442 412.217 28.725 385.29 30.8603C377.676 32.3108 370.618 34.6114 365.961 41.2552C361.739 47.282 363.142 54.3562 369.452 58.1606C375.816 61.9979 382.56 60.9071 389.358 59.8075C390.211 59.6695 391.065 59.5314 391.919 59.4028ZM291.63 79.941C306.546 86.9856 322.668 103.833 309.996 120.333C304.638 127.316 296.275 131.742 287.657 132.929C277.119 132.944 269.076 127.745 264.871 117.937C257.54 100.841 277.56 85.302 291.63 79.941Z" fill="currentColor"/>
 <path fill-rule="evenodd" clip-rule="evenodd" d="M74.4907 4.56052C74.0572 4.56235 73.629 4.56416 73.2073 4.56462C62.4841 5.00478 39.2203 6.23194 31.3 14.7873C22.4147 24.3854 34.9679 36.3209 42.3995 43.3868C43.2266 44.1732 43.9902 44.8992 44.6538 45.555C50.1641 51.0003 57.361 55.7383 64.4541 60.4081C71.2553 64.8857 81.4674 71.8342 86.5 76.7495C75.5 83.2495 75.037 83.8358 56 93.2495C45.3814 98.5004 3.73917 118.519 0.430743 124.896C-4.12992 133.688 28.9547 129.928 32.2691 129.5C58.3259 126.136 90.1504 121.865 110.36 104.083C119.843 95.5026 103.531 79.5774 97.6867 74.0082C102.52 70.1306 108.942 66.1731 115.388 62.2006C120.656 58.9538 125.941 55.697 130.388 52.4656C132.964 67.5291 140.63 74.7836 157.299 72.9266C159.266 72.7074 162.009 71.7412 163.919 71.0349C174.057 67.1504 182.852 62.7451 190.929 55.2354C195.98 63.3459 204.01 69.1523 213.294 71.4077C218.929 72.7318 227.412 72.3786 228.454 65.236C228.879 62.3223 228.609 57.3128 227.04 54.7895L226.136 54.8144C225.465 55.7811 224.97 57.0243 224.474 58.2682C223.437 60.8679 222.4 63.4707 219.759 63.5594C210.675 63.8638 201.932 56.3449 198.735 48.8949C198.819 48.3069 198.92 47.6989 199.023 47.0793C199.579 43.7214 200.192 40.0252 198.48 37.3529C192.953 33.8567 191.02 38.9183 189.431 43.0817C188.769 44.8155 188.167 46.3936 187.389 47.133C178.36 55.7174 145.736 75.8327 139.471 55.5138C138.639 52.8161 139.647 49.0836 140.676 45.2745C142.109 39.9645 143.583 34.5056 140.17 31.4937C134.194 30.5331 131.975 37.4511 130.56 41.8645C130.508 42.0261 130.457 42.1843 130.408 42.3386C127.954 54.1827 114.239 59.938 102.5 67.2495C101.164 68.0817 95.7861 70.9456 94.5 71.7495C92.3625 70.1215 85.6026 64.7371 81.4409 61.8304C65.3189 50.5702 38.6552 31.9473 37.4549 23.2556C37.3914 22.7962 37.5797 22.3096 37.7573 21.8508C37.8099 21.7148 37.8617 21.5811 37.9056 21.4514C44.3226 15.0512 71.9912 11.6272 81.7377 11.626C83.7338 11.6289 85.7283 11.7339 87.7134 11.9409L91.2708 15.7425C95.179 15.3179 95.0567 9.5933 91.6866 7.51072C86.8282 4.50855 80.1964 4.53651 74.4907 4.56052ZM89.3044 79.314L89.3565 79.3447C89.4398 79.3937 89.5231 79.4428 89.6064 79.4917C104.145 91.0459 108.743 97.9884 89.6174 106.765C70.1516 115.698 51.8061 117.891 31.5389 120.153L16.9539 121.317C41.3202 107.89 65.3212 93.8105 88.9307 79.0944C89.0554 79.1675 89.1799 79.2408 89.3044 79.314Z" fill="currentColor"/>
 <path d="M504.596 0C509.305 0.118888 524.854 2.06402 522.029 9.24372C521.461 10.6884 520.452 10.7759 519.211 11.1413C518.208 11.2115 517.199 11.2532 516.189 11.266C511.962 11.3483 500.299 8.78034 500.241 3.41934C501.192 1.61398 502.81 0.970825 504.596 0Z" fill="currentColor"/>
-</svg>
+</g></svg>
 </div>
-  <p class="lema a" style="--d:.9s">não é incrível. é sugoi.</p>
-  <button class="pdf" onclick="window.print()">salvar em pdf</button>
+  <p class="lema a" style="--d:3.3s">não é incrível. é sugoi.</p>
+  <button class="pdf" onclick="window.print()"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10"/></svg>salvar em pdf</button>
 </section>
 
 <script>
@@ -404,15 +406,15 @@ body.entrando .veu{opacity:1;transition:none}
   const fimValidade = new Date(ano, mes - 1, dia + P.validadeDias);
 
   const dados = {
-    numero: P.numero, resumo: P.resumo, aosCuidados: P.aosCuidados, nota: P.investimento.nota,
+    resumo: P.resumo, cliente: P.cliente, tipo: P.tipo, dataEvento: P.dataEvento, nota: P.investimento.nota,
     dataExtenso: `${dia} de ${meses[mes - 1]} de ${ano}`,
     validade: `até ${fimValidade.getDate()} de ${meses[fimValidade.getMonth()]}`
   };
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = dados[el.dataset.k] ?? "");
-  document.title = `Orçamento Sugoi · ${P.cliente}`;
+  document.title = `Orçamento Sugoi · ${P.evento || P.cliente}`;
 
   // capa: nome do cliente quebrado em linhas com máscara
-  const palavras = (P.cliente.trim() + ".").split(/\s+/);
+  const palavras = ((P.evento || P.cliente).trim() + ".").split(/\s+/);
   const linhas = palavras.length > 2 ? [palavras.slice(0, Math.ceil(palavras.length / 2)).join(" "), palavras.slice(Math.ceil(palavras.length / 2)).join(" ")] : palavras.length === 2 ? palavras : [palavras[0]];
   $("#capa h1").innerHTML = linhas.map((l, i) => `<span class="l" style="--i:${i}"><span>${esc(l)}</span></span>`).join("");
   $("#capa h1").style.setProperty("--d", ".35s");
@@ -437,7 +439,7 @@ body.entrando .veu{opacity:1;transition:none}
   $("#total").textContent = brl(total);
   const opc = P.investimento.opcionais || [];
   $("#opcionais").innerHTML = opc.length ? `<span class="rot a">opcionais</span><div class="itens">` + opc.map((it, i) =>
-    `<div class="item a" style="--d:${i * .1}s"><strong>${esc(it.nome)}</strong><span class="v">+ R$ ${brl(it.valor)}</span><span class="d">${esc(it.detalhe)}</span></div>`).join("") + `</div>` : "";
+    `<div class="item a" style="--d:${i * .1}s"><strong>${esc(it.nome)}</strong><span class="v">${it.valor == null ? "sob consulta" : "+ R$ " + brl(it.valor)}</span><span class="d">${esc(it.detalhe)}</span></div>`).join("") + `</div>` : "";
 
   $("#condicoes").innerHTML = P.condicoes.map((c, i) =>
     `<div class="cond a" style="--d:${i * .1}s"><b>${esc(c.titulo)}</b><p>${esc(c.texto)}</p></div>`).join("");
@@ -445,7 +447,7 @@ body.entrando .veu{opacity:1;transition:none}
   $("#passos").innerHTML = P.passos.map((p, i) =>
     `<li class="a" style="--d:${i * .12}s"><span class="n">${String(i + 1).padStart(2, "0")}</span><span>${esc(p)}</span></li>`).join("");
 
-  const msg = `olá! li o orçamento nº ${P.numero} da sugoi e quero seguir.`;
+  const msg = `olá! li o orçamento da sugoi e quero seguir.`;
   const cta = $("#cta");
   cta.href = `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(msg)}`;
   cta.addEventListener("click", e => {
@@ -519,6 +521,18 @@ body.entrando .veu{opacity:1;transition:none}
       F.raf = requestAnimationFrame(passo);
     });
   };
+
+  // assinatura escrita à mão: cada traço aparece na ordem em que foi escrito, com a velocidade da mão
+  (() => {
+    const tr = [...document.querySelectorAll(".assinatura .tr")];
+    const L = tr.map(p => p.getTotalLength()), tot = L.reduce((a, b) => a + b, 0);
+    let t = .3;
+    tr.forEach((p, i) => {
+      const d = Math.max(.2, 2.6 * L[i] / tot);
+      p.style.setProperty("--dur", d.toFixed(2) + "s"); p.style.setProperty("--del", t.toFixed(2) + "s");
+      t += d + .14;
+    });
+  })();
 
   const io = new IntersectionObserver(entradas => entradas.forEach(en => {
     const el = en.target;
