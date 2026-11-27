@@ -22,12 +22,12 @@ const PROPOSTA = {
   dataEvento: "5 de dezembro",
   data: "2026-11-28",                    // data do orçamento, AAAA-MM-DD
   validadeDias: 5,
-  resumo: "cobertura em foto e vídeo da inauguração, com aftermovie, reels e todas as fotos tratadas.",
+  resumo: "",                            // linha abaixo do título (vazio = sem linha)
 
   // 01 · o projeto: frase curta (a última sai em marrom) + ficha
   contexto: [
     "cada evento acontece uma vez só.",
-    "a nossa parte é fazer com que ele seja lembrado do jeito que foi."
+    "nossa parte é fazer com que ele seja lembrado."
   ],
   ficha: [
     { rotulo: "tipo", valor: "cobertura de evento" },
@@ -411,6 +411,7 @@ body.entrando .veu{opacity:1;transition:none}
     validade: `até ${fimValidade.getDate()} de ${meses[fimValidade.getMonth()]}`
   };
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = dados[el.dataset.k] ?? "");
+  if (!P.resumo) $("#capa .resumo").remove();
   document.title = `Orçamento Sugoi · ${P.evento || P.cliente}`;
 
   // capa: nome do cliente quebrado em linhas com máscara
