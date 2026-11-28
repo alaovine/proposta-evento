@@ -103,7 +103,7 @@ const PROPOSTA = {
   --ease-out:cubic-bezier(.55,0,.75,.2);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overscroll-behavior-y:none}
 body{background:var(--branco);color:var(--grafite);font-family:"Galvji",system-ui,sans-serif;font-size:20px;line-height:1.35;letter-spacing:-.02em;overflow-x:hidden}
 ::selection{background:var(--cafe);color:var(--creme)}
 
@@ -216,7 +216,7 @@ h2{font-weight:700;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.05em;line-h
 .r{display:block}
 .r .l{display:block}
 .r .l>span{display:inline-block}
-.r .ch{display:inline-block;opacity:0;will-change:filter,opacity}
+.r .ch{display:inline-block;opacity:0;padding:.14em 0 .26em;margin:-.14em 0 -.26em}  /* folga para o g e o ç não serem cortados no Safari */
 
 /* assinatura: revelada da esquerda para a direita */
 .assinatura .tr{stroke-dashoffset:var(--len,1);transition:stroke-dashoffset .6s var(--ease-out)}
@@ -253,11 +253,11 @@ body.entrando .veu{opacity:1;transition:none}
 @media (max-width:820px){
   /* celular (pensado no iPhone): seções no tamanho do conteúdo, áreas seguras, toques maiores */
   :root{--gutter:max(24px, env(safe-area-inset-left))}
-  section{min-height:auto;padding:88px var(--gutter)}
+  section{min-height:100svh;padding:72px var(--gutter)}
   #capa{min-height:100svh;padding-top:calc(96px + env(safe-area-inset-top));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   #capa .logo,#capa .kanji{top:calc(32px + env(safe-area-inset-top))}
   #capa .meta{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:48px}
-  #fim{min-height:80svh;padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+  #fim{min-height:100svh;padding-bottom:calc(128px + env(safe-area-inset-bottom))}
   .pdf{bottom:calc(36px + env(safe-area-inset-bottom));padding:12px 22px 12px 18px}
   .etiqueta{margin-bottom:24px}
   h2{margin-bottom:40px}
@@ -571,6 +571,73 @@ body.entrando .veu{opacity:1;transition:none}
       p.style.setProperty("--len", L[i].toFixed(1));
       p.style.setProperty("--dur", d.toFixed(2) + "s"); p.style.setProperty("--del", t.toFixed(2) + "s");
       t += d + .14;
+    });
+  })();
+
+  // uma rolagem = uma seção: cada gesto (rodinha, trackpad, toque ou teclado) leva à seção seguinte ou anterior.
+  // seções mais altas que a tela rolam normalmente até o fim antes de trocar.
+  (() => {
+    const secs = [...document.querySelectorAll("section")];
+    let anim = false, gesto = null, tSil;
+    const topo = el => el.getBoundingClientRect().top + scrollY;
+    const atual = () => { let i = 0; secs.forEach((s, k) => { if (topo(s) <= scrollY + 4) i = k; }); return i; };
+    const limites = () => { const s = secs[atual()], t = topo(s); return { t, f: t + s.offsetHeight, vh: innerHeight }; };
+    const podeNativo = dir => { const { t, f, vh } = limites(); return dir > 0 ? f > scrollY + vh + 4 : t < scrollY - 4; };
+    const animar = alvo => {
+      const ini = scrollY, d = alvo - ini;
+      if (Math.abs(d) < 2) return;
+      anim = true;
+      if (semMovimento) { scrollTo(0, alvo); setTimeout(() => anim = false, 60); return; }
+      const t0 = performance.now(), dur = 950;
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const passo = t => {
+        const p = Math.min(1, (t - t0) / dur);
+        scrollTo(0, ini + d * ease(p));
+        if (p < 1) requestAnimationFrame(passo); else setTimeout(() => anim = false, 120);
+      };
+      requestAnimationFrame(passo);
+    };
+    const mover = dir => {
+      const i = atual();
+      if (dir > 0 && i < secs.length - 1) animar(topo(secs[i + 1]));
+      if (dir < 0) {
+        const { t } = limites();
+        if (t < scrollY - 4) { animar(t); return; }
+        if (i > 0) { const p = secs[i - 1], pt = topo(p); animar(Math.max(pt, pt + p.offsetHeight - innerHeight)); }
+      }
+    };
+    addEventListener("wheel", e => {
+      if (e.ctrlKey) return;
+      clearTimeout(tSil); tSil = setTimeout(() => gesto = null, 220);
+      if (anim || gesto === "pagina") { e.preventDefault(); return; }
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1), dir = Math.sign(dy);
+      if (!dir) return;
+      if (gesto === "nativo" || podeNativo(dir)) {
+        gesto = "nativo";
+        const { t, f, vh } = limites();
+        if (dir > 0 && scrollY + dy > f - vh) { e.preventDefault(); scrollTo(0, f - vh); }
+        if (dir < 0 && scrollY + dy < t) { e.preventDefault(); scrollTo(0, t); }
+        return;
+      }
+      gesto = "pagina"; e.preventDefault(); mover(dir);
+    }, { passive: false });
+    let y0 = null, tg = null;
+    addEventListener("touchstart", e => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; tg = null; }, { passive: true });
+    addEventListener("touchmove", e => {
+      if (y0 === null) return;
+      if (anim) { e.preventDefault(); return; }
+      const dy = y0 - e.touches[0].clientY;
+      if (!tg) { if (Math.abs(dy) < 6) return; tg = podeNativo(Math.sign(dy)) ? "nativo" : "pagina"; }
+      if (tg === "pagina") e.preventDefault();
+    }, { passive: false });
+    addEventListener("touchend", e => {
+      if (y0 !== null && tg === "pagina" && !anim) { const dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dy) > 30) mover(Math.sign(dy)); }
+      y0 = null; tg = null;
+    }, { passive: true });
+    addEventListener("keydown", e => {
+      const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
+      if (!dir || podeNativo(dir)) return;
+      e.preventDefault(); if (!anim) mover(dir);
     });
   })();
 
